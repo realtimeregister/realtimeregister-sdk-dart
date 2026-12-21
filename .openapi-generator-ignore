@@ -1,0 +1,22 @@
+# Hand-managed (survives generation): files the generator would emit that this
+# repository does not want.
+git_push.sh
+.travis.yml
+test/*
+test/**
+doc/*
+doc/**
+# the spec's one security scheme is spelled by the client itself (runtime.dart), and the
+# stock interceptors for the four schemes the generator knows are never used
+lib/src/auth/*
+lib/src/auth/**
+# the stock request helpers (the generated api builds its requests in runtime.dart), and the
+# date-only type of a spec without `format: date`
+lib/src/api_util.dart
+lib/src/date_serializer.dart
+lib/src/model/date.dart
+# Hand-written, for the public repository this client is mirrored to: its release workflow
+# and its contributing note. No generator may write there, nor add a workflow of its own.
+.github/*
+.github/**
+CONTRIBUTING.md

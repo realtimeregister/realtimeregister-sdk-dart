@@ -1,0 +1,85 @@
+# Publishes a release of this repository to pub.dev, then creates its GitHub release.
+#
+# This repository is a mirror: the client is generated in a private source repository, whose
+# release pipeline (tools/mirror.sh) pushes one commit and an annotated tag v<version> whose
+# message is the release's CHANGELOG section. The version is baked into the package when it is
+# generated, so this workflow never stamps one: it refuses a tag the package does not carry.
+#
+# pub.dev: automated publishing (OIDC) through dart-lang/setup-dart's reusable workflow - no
+# token is stored here. The package's admin page on pub.dev enables publishing from GitHub
+# Actions for this repository with the tag pattern v{{version}}, and requires the environment
+# `release`. The first version is published by hand (docs/publishing-setup.md in the source
+# repository): pub.dev automates only a package that exists.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Check the version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the tag against the package's version
+        run: |
+          version="$(sed -n "s/^version: '\{0,1\}\([^']*\)'\{0,1\}$/\1/p" pubspec.yaml)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::the tag is $GITHUB_REF_NAME, but pubspec.yaml is at '$version'"
+            exit 1
+          fi
+
+  publish:
+    name: Publish to pub.dev
+    needs: verify
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      environment: release
+      use-flutter: false
+
+  github-release:
+    name: GitHub release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Take the notes from the tag's message
+        run: |
+          # checkout leaves the tag as a plain ref to the commit: fetch the annotated tag itself
+          git fetch --no-tags --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          if [ "$(git cat-file -t "refs/tags/$GITHUB_REF_NAME")" != tag ]; then
+            echo "::error::$GITHUB_REF_NAME is not an annotated tag: it carries no release notes"
+            exit 1
+          fi
+          git for-each-ref "refs/tags/$GITHUB_REF_NAME" --format='%(contents)' >"$RUNNER_TEMP/notes.md"
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # a 0.x version is the beta: a prerelease until the major moves
+          prerelease=false
+          case "$GITHUB_REF_NAME" in v0.*) prerelease=true ;; esac
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" --prerelease="$prerelease"
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+              --notes-file "$RUNNER_TEMP/notes.md" --prerelease="$prerelease"
+          fi

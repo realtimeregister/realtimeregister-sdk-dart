@@ -1,0 +1,18 @@
+#
+# AUTO-GENERATED FILE, DO NOT MODIFY!
+#
+
+name: 'realtimeregister'
+version: '0.1.0'
+description: 'Realtime Register API client generated from the Realtime Register OpenAPI document'
+homepage: 'https://github.com/realtimeregister/realtimeregister-sdk-dart'
+repository: 'https://github.com/realtimeregister/realtimeregister-sdk-dart'
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+dependencies:
+  built_collection: '>=5.1.1 <7.0.0'
+  built_value: '>=8.9.0 <9.0.0'
+  dio: '>=5.7.0 <6.0.0'
+  meta: '>=1.11.0 <2.0.0'
+dev_dependencies:
+  lints: '>=4.0.0 <7.0.0'

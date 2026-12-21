@@ -1,0 +1,9 @@
+# The generated code is analysed like any other: `dart analyze --fatal-warnings lib` is
+# the release gate.
+include: package:lints/recommended.yaml
+
+analyzer:
+  errors:
+    # a deprecated property is still read and written by its own model's serializer; older
+    # analyzers (the sdk floor's) report that use, the current one does not
+    deprecated_member_use_from_same_package: ignore

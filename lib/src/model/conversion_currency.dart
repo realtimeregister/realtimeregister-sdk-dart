@@ -1,0 +1,31 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+
+// ignore_for_file: unused_element, unused_import, unnecessary_import
+import 'package:realtimeregister/realtimeregister.dart';
+import 'package:built_collection/built_collection.dart';
+import 'package:built_value/built_value.dart';
+import 'package:built_value/serializer.dart';
+
+part 'conversion_currency.g.dart';
+
+class ConversionCurrency extends EnumClass {
+
+  @BuiltValueEnumConst(wireName: r'USD')
+  static const ConversionCurrency usd = _$usd;
+  @BuiltValueEnumConst(wireName: r'EUR')
+  static const ConversionCurrency eur = _$eur;
+  /// A value this client does not know: the api added it after this client was made. It
+  /// cannot be sent: a request that holds it is refused before it goes out.
+  @BuiltValueEnumConst(wireName: r'unrecognized', fallback: true)
+  static const ConversionCurrency unrecognized = _$unrecognized;
+
+  static Serializer<ConversionCurrency> get serializer => _$conversionCurrencySerializer;
+
+  const ConversionCurrency._(super.name);
+
+  static BuiltSet<ConversionCurrency> get values => _$values;
+  static ConversionCurrency valueOf(String name) => _$valueOf(name);
+}
+
