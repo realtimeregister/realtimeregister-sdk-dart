@@ -10,6 +10,8 @@ class _$ObjectExists extends ObjectExists {
   @override
   final String identifier;
   @override
+  final int? processId;
+  @override
   final String objectType;
   @override
   final String type;
@@ -21,6 +23,7 @@ class _$ObjectExists extends ObjectExists {
 
   _$ObjectExists._(
       {required this.identifier,
+      this.processId,
       required this.objectType,
       required this.type,
       required this.message})
@@ -37,6 +40,7 @@ class _$ObjectExists extends ObjectExists {
     if (identical(other, this)) return true;
     return other is ObjectExists &&
         identifier == other.identifier &&
+        processId == other.processId &&
         objectType == other.objectType &&
         type == other.type &&
         message == other.message;
@@ -46,6 +50,7 @@ class _$ObjectExists extends ObjectExists {
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, identifier.hashCode);
+    _$hash = $jc(_$hash, processId.hashCode);
     _$hash = $jc(_$hash, objectType.hashCode);
     _$hash = $jc(_$hash, type.hashCode);
     _$hash = $jc(_$hash, message.hashCode);
@@ -57,6 +62,7 @@ class _$ObjectExists extends ObjectExists {
   String toString() {
     return (newBuiltValueToStringHelper(r'ObjectExists')
           ..add('identifier', identifier)
+          ..add('processId', processId)
           ..add('objectType', objectType)
           ..add('type', type)
           ..add('message', message))
@@ -72,6 +78,10 @@ class ObjectExistsBuilder
   String? get identifier => _$this._identifier;
   set identifier(covariant String? identifier) =>
       _$this._identifier = identifier;
+
+  int? _processId;
+  int? get processId => _$this._processId;
+  set processId(covariant int? processId) => _$this._processId = processId;
 
   String? _objectType;
   String? get objectType => _$this._objectType;
@@ -94,6 +104,7 @@ class ObjectExistsBuilder
     final $v = _$v;
     if ($v != null) {
       _identifier = $v.identifier;
+      _processId = $v.processId;
       _objectType = $v.objectType;
       _type = $v.type;
       _message = $v.message;
@@ -120,6 +131,7 @@ class ObjectExistsBuilder
         _$ObjectExists._(
           identifier: BuiltValueNullFieldError.checkNotNull(
               identifier, r'ObjectExists', 'identifier'),
+          processId: processId,
           objectType: BuiltValueNullFieldError.checkNotNull(
               objectType, r'ObjectExists', 'objectType'),
           type: BuiltValueNullFieldError.checkNotNull(

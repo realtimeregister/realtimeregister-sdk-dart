@@ -38,7 +38,7 @@ class _$ContactInfo extends ContactInfo {
   @override
   final String id;
   @override
-  final String authcode;
+  final String? authcode;
   @override
   final String? registrar;
 
@@ -61,7 +61,7 @@ class _$ContactInfo extends ContactInfo {
       this.internationalizedPostalInfo,
       this.status,
       required this.id,
-      required this.authcode,
+      this.authcode,
       this.registrar})
       : super._();
   @override
@@ -285,8 +285,7 @@ class ContactInfoBuilder implements Builder<ContactInfo, ContactInfoBuilder> {
             internationalizedPostalInfo: _internationalizedPostalInfo?.build(),
             status: _status?.build(),
             id: BuiltValueNullFieldError.checkNotNull(id, r'ContactInfo', 'id'),
-            authcode: BuiltValueNullFieldError.checkNotNull(
-                authcode, r'ContactInfo', 'authcode'),
+            authcode: authcode,
             registrar: registrar,
           );
     } catch (_) {

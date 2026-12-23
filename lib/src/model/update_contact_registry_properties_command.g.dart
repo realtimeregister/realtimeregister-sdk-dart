@@ -9,7 +9,7 @@ part of 'update_contact_registry_properties_command.dart';
 class _$UpdateContactRegistryPropertiesCommand
     extends UpdateContactRegistryPropertiesCommand {
   @override
-  final BuiltMap<String, String> properties;
+  final BuiltMap<String, String>? properties;
 
   factory _$UpdateContactRegistryPropertiesCommand(
           [void Function(UpdateContactRegistryPropertiesCommandBuilder)?
@@ -17,8 +17,7 @@ class _$UpdateContactRegistryPropertiesCommand
       (UpdateContactRegistryPropertiesCommandBuilder()..update(updates))
           ._build();
 
-  _$UpdateContactRegistryPropertiesCommand._({required this.properties})
-      : super._();
+  _$UpdateContactRegistryPropertiesCommand._({this.properties}) : super._();
   @override
   UpdateContactRegistryPropertiesCommand rebuild(
           void Function(UpdateContactRegistryPropertiesCommandBuilder)
@@ -72,7 +71,7 @@ class UpdateContactRegistryPropertiesCommandBuilder
   UpdateContactRegistryPropertiesCommandBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _properties = $v.properties.toBuilder();
+      _properties = $v.properties?.toBuilder();
       _$v = null;
     }
     return this;
@@ -97,13 +96,13 @@ class UpdateContactRegistryPropertiesCommandBuilder
     try {
       _$result = _$v ??
           _$UpdateContactRegistryPropertiesCommand._(
-            properties: properties.build(),
+            properties: _properties?.build(),
           );
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'properties';
-        properties.build();
+        _properties?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'UpdateContactRegistryPropertiesCommand',

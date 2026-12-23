@@ -60,7 +60,7 @@ class ApiCore {
   /// agent, and json for an answer - and for a body, when there is one.
   Map<String, dynamic> headers({bool body = false}) => <String, dynamic>{
         'Authorization': 'ApiKey $_apiKey',
-        'User-Agent': 'rtr-dart/0.1.0',
+        'User-Agent': 'rtr-dart/0.1.1',
         'Accept': 'application/json',
         if (body) 'Content-Type': 'application/json',
       };

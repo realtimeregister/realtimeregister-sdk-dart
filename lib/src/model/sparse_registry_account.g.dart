@@ -16,6 +16,8 @@ class _$SparseRegistryAccount extends SparseRegistryAccount {
   @override
   final bool? sendErrpNotifications;
   @override
+  final bool? showRdapReseller;
+  @override
   final BuiltList<String>? tlds;
   @override
   final int? ianaId;
@@ -47,6 +49,7 @@ class _$SparseRegistryAccount extends SparseRegistryAccount {
       this.loginName,
       this.sendWdrpNotifications,
       this.sendErrpNotifications,
+      this.showRdapReseller,
       this.tlds,
       this.ianaId,
       this.registrarIdentifier,
@@ -76,6 +79,7 @@ class _$SparseRegistryAccount extends SparseRegistryAccount {
         loginName == other.loginName &&
         sendWdrpNotifications == other.sendWdrpNotifications &&
         sendErrpNotifications == other.sendErrpNotifications &&
+        showRdapReseller == other.showRdapReseller &&
         tlds == other.tlds &&
         ianaId == other.ianaId &&
         registrarIdentifier == other.registrarIdentifier &&
@@ -97,6 +101,7 @@ class _$SparseRegistryAccount extends SparseRegistryAccount {
     _$hash = $jc(_$hash, loginName.hashCode);
     _$hash = $jc(_$hash, sendWdrpNotifications.hashCode);
     _$hash = $jc(_$hash, sendErrpNotifications.hashCode);
+    _$hash = $jc(_$hash, showRdapReseller.hashCode);
     _$hash = $jc(_$hash, tlds.hashCode);
     _$hash = $jc(_$hash, ianaId.hashCode);
     _$hash = $jc(_$hash, registrarIdentifier.hashCode);
@@ -119,6 +124,7 @@ class _$SparseRegistryAccount extends SparseRegistryAccount {
           ..add('loginName', loginName)
           ..add('sendWdrpNotifications', sendWdrpNotifications)
           ..add('sendErrpNotifications', sendErrpNotifications)
+          ..add('showRdapReseller', showRdapReseller)
           ..add('tlds', tlds)
           ..add('ianaId', ianaId)
           ..add('registrarIdentifier', registrarIdentifier)
@@ -156,6 +162,11 @@ class SparseRegistryAccountBuilder
   bool? get sendErrpNotifications => _$this._sendErrpNotifications;
   set sendErrpNotifications(bool? sendErrpNotifications) =>
       _$this._sendErrpNotifications = sendErrpNotifications;
+
+  bool? _showRdapReseller;
+  bool? get showRdapReseller => _$this._showRdapReseller;
+  set showRdapReseller(bool? showRdapReseller) =>
+      _$this._showRdapReseller = showRdapReseller;
 
   ListBuilder<String>? _tlds;
   ListBuilder<String> get tlds => _$this._tlds ??= ListBuilder<String>();
@@ -223,6 +234,7 @@ class SparseRegistryAccountBuilder
       _loginName = $v.loginName;
       _sendWdrpNotifications = $v.sendWdrpNotifications;
       _sendErrpNotifications = $v.sendErrpNotifications;
+      _showRdapReseller = $v.showRdapReseller;
       _tlds = $v.tlds?.toBuilder();
       _ianaId = $v.ianaId;
       _registrarIdentifier = $v.registrarIdentifier;
@@ -261,6 +273,7 @@ class SparseRegistryAccountBuilder
             loginName: loginName,
             sendWdrpNotifications: sendWdrpNotifications,
             sendErrpNotifications: sendErrpNotifications,
+            showRdapReseller: showRdapReseller,
             tlds: _tlds?.build(),
             ianaId: ianaId,
             registrarIdentifier: registrarIdentifier,

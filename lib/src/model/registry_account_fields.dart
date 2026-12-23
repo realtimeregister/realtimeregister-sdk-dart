@@ -20,6 +20,8 @@ abstract final class RegistryAccountFields {
 
   static const sendErrpNotifications = RegistryAccountFieldValue(r'sendErrpNotifications');
 
+  static const showRdapReseller = RegistryAccountFieldValue(r'showRdapReseller');
+
   static const tlds = RegistryAccountFieldValue(r'tlds');
 
   static const ianaId = RegistryAccountFieldValue(r'ianaId');

@@ -18,6 +18,10 @@ abstract class ObjectExists implements SrsError, Built<ObjectExists, ObjectExist
   @BuiltValueField(wireName: r'identifier')
   String get identifier;
 
+  /// The id of the conflicting process, when the existing object is a process of the same customer
+  @BuiltValueField(wireName: r'processId')
+  int? get processId;
+
   /// The type of object that already exist
   @BuiltValueField(wireName: r'objectType')
   String get objectType;
@@ -74,6 +78,14 @@ class _$ObjectExistsSerializer implements PrimitiveSerializer<ObjectExists> {
       specifiedType: const FullType(String),
     );
     
+    if (object.processId != null) {
+      yield r'processId';
+      yield serializers.serialize(
+        object.processId,
+        specifiedType: const FullType(int),
+      );
+    }
+    
     yield r'objectType';
     yield serializers.serialize(
       object.objectType,
@@ -127,6 +139,15 @@ class _$ObjectExistsSerializer implements PrimitiveSerializer<ObjectExists> {
             specifiedType: const FullType(String),
           ) as String;
           result.message = valueDes;
+          break;
+        
+        case r'processId':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.processId = valueDes;
           break;
         
         case r'objectType':

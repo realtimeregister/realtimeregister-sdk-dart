@@ -9,12 +9,14 @@ part of 'validate_contact_command.dart';
 class _$ValidateContactCommand extends ValidateContactCommand {
   @override
   final BuiltSet<String>? categories;
+  @override
+  final BuiltList<ValidateContactVerificationCommand>? verifications;
 
   factory _$ValidateContactCommand(
           [void Function(ValidateContactCommandBuilder)? updates]) =>
       (ValidateContactCommandBuilder()..update(updates))._build();
 
-  _$ValidateContactCommand._({this.categories}) : super._();
+  _$ValidateContactCommand._({this.categories, this.verifications}) : super._();
   @override
   ValidateContactCommand rebuild(
           void Function(ValidateContactCommandBuilder) updates) =>
@@ -27,13 +29,16 @@ class _$ValidateContactCommand extends ValidateContactCommand {
   @override
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
-    return other is ValidateContactCommand && categories == other.categories;
+    return other is ValidateContactCommand &&
+        categories == other.categories &&
+        verifications == other.verifications;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, categories.hashCode);
+    _$hash = $jc(_$hash, verifications.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -41,7 +46,8 @@ class _$ValidateContactCommand extends ValidateContactCommand {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'ValidateContactCommand')
-          ..add('categories', categories))
+          ..add('categories', categories)
+          ..add('verifications', verifications))
         .toString();
   }
 }
@@ -56,6 +62,14 @@ class ValidateContactCommandBuilder
   set categories(SetBuilder<String>? categories) =>
       _$this._categories = categories;
 
+  ListBuilder<ValidateContactVerificationCommand>? _verifications;
+  ListBuilder<ValidateContactVerificationCommand> get verifications =>
+      _$this._verifications ??=
+          ListBuilder<ValidateContactVerificationCommand>();
+  set verifications(
+          ListBuilder<ValidateContactVerificationCommand>? verifications) =>
+      _$this._verifications = verifications;
+
   ValidateContactCommandBuilder() {
     ValidateContactCommand._defaults(this);
   }
@@ -64,6 +78,7 @@ class ValidateContactCommandBuilder
     final $v = _$v;
     if ($v != null) {
       _categories = $v.categories?.toBuilder();
+      _verifications = $v.verifications?.toBuilder();
       _$v = null;
     }
     return this;
@@ -88,12 +103,15 @@ class ValidateContactCommandBuilder
       _$result = _$v ??
           _$ValidateContactCommand._(
             categories: _categories?.build(),
+            verifications: _verifications?.build(),
           );
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'categories';
         _categories?.build();
+        _$failedField = 'verifications';
+        _verifications?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'ValidateContactCommand', _$failedField, e.toString());

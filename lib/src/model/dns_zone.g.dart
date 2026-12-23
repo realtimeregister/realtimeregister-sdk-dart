@@ -34,17 +34,17 @@ class _$DnsZone extends DnsZone {
   @override
   final bool managed;
   @override
-  final String hostMaster;
+  final String? hostMaster;
   @override
-  final int refresh;
+  final int? refresh;
   @override
-  final int retry;
+  final int? retry;
   @override
-  final int expire;
+  final int? expire;
   @override
-  final int ttl;
+  final int? ttl;
   @override
-  final BuiltList<DnsRecord> defaultRecords;
+  final BuiltList<DnsRecord>? defaultRecords;
   @override
   final BuiltList<DnsRecord>? records;
 
@@ -65,12 +65,12 @@ class _$DnsZone extends DnsZone {
       this.keyData,
       required this.dnssec,
       required this.managed,
-      required this.hostMaster,
-      required this.refresh,
-      required this.retry,
-      required this.expire,
-      required this.ttl,
-      required this.defaultRecords,
+      this.hostMaster,
+      this.refresh,
+      this.retry,
+      this.expire,
+      this.ttl,
+      this.defaultRecords,
       this.records})
       : super._();
   @override
@@ -272,7 +272,7 @@ class DnsZoneBuilder implements Builder<DnsZone, DnsZoneBuilder> {
       _retry = $v.retry;
       _expire = $v.expire;
       _ttl = $v.ttl;
-      _defaultRecords = $v.defaultRecords.toBuilder();
+      _defaultRecords = $v.defaultRecords?.toBuilder();
       _records = $v.records?.toBuilder();
       _$v = null;
     }
@@ -316,16 +316,12 @@ class DnsZoneBuilder implements Builder<DnsZone, DnsZoneBuilder> {
                 dnssec, r'DnsZone', 'dnssec'),
             managed: BuiltValueNullFieldError.checkNotNull(
                 managed, r'DnsZone', 'managed'),
-            hostMaster: BuiltValueNullFieldError.checkNotNull(
-                hostMaster, r'DnsZone', 'hostMaster'),
-            refresh: BuiltValueNullFieldError.checkNotNull(
-                refresh, r'DnsZone', 'refresh'),
-            retry: BuiltValueNullFieldError.checkNotNull(
-                retry, r'DnsZone', 'retry'),
-            expire: BuiltValueNullFieldError.checkNotNull(
-                expire, r'DnsZone', 'expire'),
-            ttl: BuiltValueNullFieldError.checkNotNull(ttl, r'DnsZone', 'ttl'),
-            defaultRecords: defaultRecords.build(),
+            hostMaster: hostMaster,
+            refresh: refresh,
+            retry: retry,
+            expire: expire,
+            ttl: ttl,
+            defaultRecords: _defaultRecords?.build(),
             records: _records?.build(),
           );
     } catch (_) {
@@ -337,7 +333,7 @@ class DnsZoneBuilder implements Builder<DnsZone, DnsZoneBuilder> {
         _keyData?.build();
 
         _$failedField = 'defaultRecords';
-        defaultRecords.build();
+        _defaultRecords?.build();
         _$failedField = 'records';
         _records?.build();
       } catch (e) {

@@ -16,6 +16,8 @@ class _$RegistryAccount extends RegistryAccount {
   @override
   final bool sendErrpNotifications;
   @override
+  final bool showRdapReseller;
+  @override
   final BuiltList<String>? tlds;
   @override
   final int? ianaId;
@@ -46,6 +48,7 @@ class _$RegistryAccount extends RegistryAccount {
       required this.loginName,
       required this.sendWdrpNotifications,
       required this.sendErrpNotifications,
+      required this.showRdapReseller,
       this.tlds,
       this.ianaId,
       this.registrarIdentifier,
@@ -73,6 +76,7 @@ class _$RegistryAccount extends RegistryAccount {
         loginName == other.loginName &&
         sendWdrpNotifications == other.sendWdrpNotifications &&
         sendErrpNotifications == other.sendErrpNotifications &&
+        showRdapReseller == other.showRdapReseller &&
         tlds == other.tlds &&
         ianaId == other.ianaId &&
         registrarIdentifier == other.registrarIdentifier &&
@@ -94,6 +98,7 @@ class _$RegistryAccount extends RegistryAccount {
     _$hash = $jc(_$hash, loginName.hashCode);
     _$hash = $jc(_$hash, sendWdrpNotifications.hashCode);
     _$hash = $jc(_$hash, sendErrpNotifications.hashCode);
+    _$hash = $jc(_$hash, showRdapReseller.hashCode);
     _$hash = $jc(_$hash, tlds.hashCode);
     _$hash = $jc(_$hash, ianaId.hashCode);
     _$hash = $jc(_$hash, registrarIdentifier.hashCode);
@@ -116,6 +121,7 @@ class _$RegistryAccount extends RegistryAccount {
           ..add('loginName', loginName)
           ..add('sendWdrpNotifications', sendWdrpNotifications)
           ..add('sendErrpNotifications', sendErrpNotifications)
+          ..add('showRdapReseller', showRdapReseller)
           ..add('tlds', tlds)
           ..add('ianaId', ianaId)
           ..add('registrarIdentifier', registrarIdentifier)
@@ -153,6 +159,11 @@ class RegistryAccountBuilder
   bool? get sendErrpNotifications => _$this._sendErrpNotifications;
   set sendErrpNotifications(bool? sendErrpNotifications) =>
       _$this._sendErrpNotifications = sendErrpNotifications;
+
+  bool? _showRdapReseller;
+  bool? get showRdapReseller => _$this._showRdapReseller;
+  set showRdapReseller(bool? showRdapReseller) =>
+      _$this._showRdapReseller = showRdapReseller;
 
   ListBuilder<String>? _tlds;
   ListBuilder<String> get tlds => _$this._tlds ??= ListBuilder<String>();
@@ -220,6 +231,7 @@ class RegistryAccountBuilder
       _loginName = $v.loginName;
       _sendWdrpNotifications = $v.sendWdrpNotifications;
       _sendErrpNotifications = $v.sendErrpNotifications;
+      _showRdapReseller = $v.showRdapReseller;
       _tlds = $v.tlds?.toBuilder();
       _ianaId = $v.ianaId;
       _registrarIdentifier = $v.registrarIdentifier;
@@ -266,6 +278,8 @@ class RegistryAccountBuilder
                 sendErrpNotifications,
                 r'RegistryAccount',
                 'sendErrpNotifications'),
+            showRdapReseller: BuiltValueNullFieldError.checkNotNull(
+                showRdapReseller, r'RegistryAccount', 'showRdapReseller'),
             tlds: _tlds?.build(),
             ianaId: ianaId,
             registrarIdentifier: registrarIdentifier,

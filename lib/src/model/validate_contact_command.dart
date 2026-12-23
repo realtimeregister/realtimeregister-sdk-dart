@@ -18,6 +18,10 @@ abstract class ValidateContactCommand implements Built<ValidateContactCommand, V
   @BuiltValueField(wireName: r'categories')
   BuiltSet<String>? get categories;
 
+  /// List of verifications to request, may be omitted when categories are given
+  @BuiltValueField(wireName: r'verifications')
+  BuiltList<ValidateContactVerificationCommand>? get verifications;
+
   ValidateContactCommand._();
 
   factory ValidateContactCommand([void Function(ValidateContactCommandBuilder b)? updates]) = _$ValidateContactCommand;
@@ -59,6 +63,14 @@ class _$ValidateContactCommandSerializer implements PrimitiveSerializer<Validate
       );
     }
     
+    if (object.verifications != null) {
+      yield r'verifications';
+      yield serializers.serialize(
+        object.verifications,
+        specifiedType: const FullType(BuiltList, [FullType(ValidateContactVerificationCommand)]),
+      );
+    }
+    
     
   }
 
@@ -91,6 +103,15 @@ class _$ValidateContactCommandSerializer implements PrimitiveSerializer<Validate
           ) as BuiltSet<String>?;
           if (valueDes == null) continue;
           result.categories.replace(valueDes);
+          break;
+        
+        case r'verifications':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ValidateContactVerificationCommand)]),
+          ) as BuiltList<ValidateContactVerificationCommand>?;
+          if (valueDes == null) continue;
+          result.verifications.replace(valueDes);
           break;
         
         

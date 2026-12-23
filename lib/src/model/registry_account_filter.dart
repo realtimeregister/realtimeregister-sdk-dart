@@ -34,6 +34,9 @@ abstract final class RegistryAccountFilter {
   /// `sendErrpNotifications`, a boolean. The listing can also order by it.
   static const sendErrpNotifications = BooleanFilterField<RegistryAccountFilter>(r'sendErrpNotifications');
 
+  /// `showRdapReseller`, a boolean. The listing can also order by it.
+  static const showRdapReseller = BooleanFilterField<RegistryAccountFilter>(r'showRdapReseller');
+
   /// `ianaId`, an integer. The listing can also order by it.
   static const ianaId = NumberFilterField<int, RegistryAccountFilter>(r'ianaId');
 

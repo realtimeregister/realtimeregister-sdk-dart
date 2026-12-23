@@ -30,6 +30,10 @@ abstract class RegistryAccount implements Built<RegistryAccount, RegistryAccount
   @BuiltValueField(wireName: r'sendErrpNotifications')
   bool get sendErrpNotifications;
 
+  /// Whether or not the reseller is shown in RDAP responses
+  @BuiltValueField(wireName: r'showRdapReseller')
+  bool get showRdapReseller;
+
   /// The TLDs activated on this account
   @BuiltValueField(wireName: r'tlds')
   BuiltList<String>? get tlds;
@@ -128,6 +132,12 @@ class _$RegistryAccountSerializer implements PrimitiveSerializer<RegistryAccount
     yield r'sendErrpNotifications';
     yield serializers.serialize(
       object.sendErrpNotifications,
+      specifiedType: const FullType(bool),
+    );
+    
+    yield r'showRdapReseller';
+    yield serializers.serialize(
+      object.showRdapReseller,
       specifiedType: const FullType(bool),
     );
     
@@ -266,6 +276,14 @@ class _$RegistryAccountSerializer implements PrimitiveSerializer<RegistryAccount
           result.sendErrpNotifications = valueDes;
           break;
         
+        case r'showRdapReseller':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.showRdapReseller = valueDes;
+          break;
+        
         case r'tlds':
           final valueDes = serializers.deserialize(
             value,
@@ -377,7 +395,7 @@ class _$RegistryAccountSerializer implements PrimitiveSerializer<RegistryAccount
   }) {
     final result = RegistryAccountBuilder();
     final serializedList = (serialized as Iterable<Object?>).toList();
-        requireProperties(serializedList, r'RegistryAccount', const [r'name', r'loginName', r'sendWdrpNotifications', r'sendErrpNotifications', r'registrantChangeApprovalRequired', r'registrantChangeTransferLock', r'allowDesignatedAgent', r'owner', r'registry', ], const []);
+        requireProperties(serializedList, r'RegistryAccount', const [r'name', r'loginName', r'sendWdrpNotifications', r'sendErrpNotifications', r'showRdapReseller', r'registrantChangeApprovalRequired', r'registrantChangeTransferLock', r'allowDesignatedAgent', r'owner', r'registry', ], const []);
     final unhandled = <Object?>[];
     _deserializeProperties(
       serializers,

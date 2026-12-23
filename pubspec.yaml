@@ -3,7 +3,7 @@
 #
 
 name: 'realtimeregister'
-version: '0.1.0'
+version: '0.1.1'
 description: 'Realtime Register API client generated from the Realtime Register OpenAPI document'
 homepage: 'https://github.com/realtimeregister/realtimeregister-sdk-dart'
 repository: 'https://github.com/realtimeregister/realtimeregister-sdk-dart'

@@ -68,27 +68,27 @@ abstract class SparseDnsZone implements Built<SparseDnsZone, SparseDnsZoneBuilde
   @BuiltValueField(wireName: r'managed')
   bool? get managed;
 
-  /// The email address of the hostmaster
+  /// The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
   @BuiltValueField(wireName: r'hostMaster')
   String? get hostMaster;
 
-  /// The time when the slave will try to refresh the zone from the master, in seconds
+  /// The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
   @BuiltValueField(wireName: r'refresh')
   int? get refresh;
 
-  /// The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
+  /// The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
   @BuiltValueField(wireName: r'retry')
   int? get retry;
 
-  /// Indicates when the zone data is no longer authoritative, in seconds
+  /// Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
   @BuiltValueField(wireName: r'expire')
   int? get expire;
 
-  /// The duration that the record may be cached, in seconds
+  /// The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
   @BuiltValueField(wireName: r'ttl')
   int? get ttl;
 
-  /// The default DNS records of the zone
+  /// The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
   @BuiltValueField(wireName: r'defaultRecords')
   BuiltList<DnsRecord>? get defaultRecords;
 

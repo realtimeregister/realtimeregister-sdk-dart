@@ -518,6 +518,7 @@ import 'package:realtimeregister/src/model/validate_contact_command.dart';
 import 'package:realtimeregister/src/model/validate_contact_notification.dart';
 import 'package:realtimeregister/src/model/validate_contact_notification_payload.dart';
 import 'package:realtimeregister/src/model/validate_contact_process.dart';
+import 'package:realtimeregister/src/model/validate_contact_verification_command.dart';
 import 'package:realtimeregister/src/model/validation_categories_list.dart';
 import 'package:realtimeregister/src/model/validation_category.dart';
 import 'package:realtimeregister/src/model/validation_category_fields.dart';
@@ -985,6 +986,7 @@ part 'serializers.g.dart';
   ValidateContactNotification,
   ValidateContactNotificationPayload,
   ValidateContactProcess,
+  ValidateContactVerificationCommand,
   ValidationCategoriesList,
   ValidationCategory,
   ValidationDetails,
@@ -1295,6 +1297,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltSet, [FullType(CreditInfoAccount)]),
         () => SetBuilder<CreditInfoAccount>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ValidateContactVerificationCommand)]),
+        () => ListBuilder<ValidateContactVerificationCommand>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltSet, [FullType(DomainCommandDsData)]),

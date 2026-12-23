@@ -457,6 +457,7 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(ValidateContactNotification.serializer)
       ..add(ValidateContactNotificationPayload.serializer)
       ..add(ValidateContactProcess.serializer)
+      ..add(ValidateContactVerificationCommand.serializer)
       ..add(ValidationCategoriesList.serializer)
       ..add(ValidationCategory.serializer)
       ..add(ValidationDetails.serializer)
@@ -3202,9 +3203,6 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltSet, const [const FullType(String)]),
           () => SetBuilder<String>())
       ..addBuilderFactory(
-          const FullType(BuiltSet, const [const FullType(String)]),
-          () => SetBuilder<String>())
-      ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(DnsRecordCommand)]),
           () => ListBuilder<DnsRecordCommand>())
       ..addBuilderFactory(
@@ -3223,6 +3221,13 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(
               BuiltMap, const [const FullType(String), const FullType(String)]),
           () => MapBuilder<String, String>())
+      ..addBuilderFactory(
+          const FullType(BuiltSet, const [const FullType(String)]),
+          () => SetBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(ValidateContactVerificationCommand)]),
+          () => ListBuilder<ValidateContactVerificationCommand>())
       ..addBuilderFactory(
           const FullType(BuiltSet, const [const FullType(String)]),
           () => SetBuilder<String>())

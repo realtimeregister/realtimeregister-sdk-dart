@@ -1,20 +1,20 @@
 # realtimeregister
 
 The [Realtime Register](https://realtimeregister.com) API client for Dart: domains, contacts,
-DNS, SSL and the rest of the api, typed from its own description, for version 2.18.0 of
+DNS, SSL and the rest of the api, typed from its own description, for version 2.18.1 of
 the api.
 
 ## Installation
 
 > **Beta.** This is a 0.x version: its surface can still change from one minor version to the
 > next. Pin the minor: below 1.0 a caret constraint stops at the next minor, so
-> `^0.1.0` takes patch releases only.
+> `^0.1.1` takes patch releases only.
 
 From [pub.dev](https://pub.dev/packages/realtimeregister):
 
 ```yaml
 dependencies:
-  realtimeregister: ^0.1.0
+  realtimeregister: ^0.1.1
 ```
 
 Dart 3.4 or later. The client runs on the Dart VM - a server, a command-line program, Flutter on

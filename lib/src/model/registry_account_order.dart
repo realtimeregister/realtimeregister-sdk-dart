@@ -42,6 +42,12 @@ abstract final class RegistryAccountOrder {
   /// By sendErrpNotifications, descending.
   static const sendErrpNotificationsDesc = RegistryAccountOrderValue(r'-sendErrpNotifications');
 
+  /// By showRdapReseller, ascending.
+  static const showRdapReseller = RegistryAccountOrderValue(r'showRdapReseller');
+
+  /// By showRdapReseller, descending.
+  static const showRdapResellerDesc = RegistryAccountOrderValue(r'-showRdapReseller');
+
   /// By ianaId, ascending.
   static const ianaId = RegistryAccountOrderValue(r'ianaId');
 

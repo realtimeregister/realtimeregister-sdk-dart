@@ -656,6 +656,7 @@ class ProvidersApi {
   /// | loginName                        | String              | ✓        |
   /// | sendWdrpNotifications            | Boolean             | ✓        |
   /// | sendErrpNotifications            | Boolean             | ✓        |
+  /// | showRdapReseller                 | Boolean             | ✓        |
   /// | ianaId                           | Integer             | ✓        |
   /// | registrarIdentifier              | String              | ✓        |
   /// | registrarSignature               | String              | ✓        |

@@ -74,9 +74,9 @@ abstract class ContactInfo implements Built<ContactInfo, ContactInfoBuilder> {
   @BuiltValueField(wireName: r'id')
   String get id;
 
-  /// Registry contact auth code
+  /// Registry contact auth code, when the registry has one
   @BuiltValueField(wireName: r'authcode')
-  String get authcode;
+  String? get authcode;
 
   /// Registrar of contact
   @BuiltValueField(wireName: r'registrar')
@@ -233,11 +233,13 @@ class _$ContactInfoSerializer implements PrimitiveSerializer<ContactInfo> {
       specifiedType: const FullType(String),
     );
     
-    yield r'authcode';
-    yield serializers.serialize(
-      object.authcode,
-      specifiedType: const FullType(String),
-    );
+    if (object.authcode != null) {
+      yield r'authcode';
+      yield serializers.serialize(
+        object.authcode,
+        specifiedType: const FullType(String),
+      );
+    }
     
     if (object.registrar != null) {
       yield r'registrar';
@@ -409,8 +411,9 @@ class _$ContactInfoSerializer implements PrimitiveSerializer<ContactInfo> {
         case r'authcode':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.authcode = valueDes;
           break;
         
@@ -440,7 +443,7 @@ class _$ContactInfoSerializer implements PrimitiveSerializer<ContactInfo> {
   }) {
     final result = ContactInfoBuilder();
     final serializedList = (serialized as Iterable<Object?>).toList();
-        requireProperties(serializedList, r'ContactInfo', const [r'id', r'authcode', ], const []);
+        requireProperties(serializedList, r'ContactInfo', const [r'id', ], const []);
     final unhandled = <Object?>[];
     _deserializeProperties(
       serializers,

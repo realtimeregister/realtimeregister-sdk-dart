@@ -529,6 +529,7 @@ lib/src/model/validate_contact_command.dart
 lib/src/model/validate_contact_notification.dart
 lib/src/model/validate_contact_notification_payload.dart
 lib/src/model/validate_contact_process.dart
+lib/src/model/validate_contact_verification_command.dart
 lib/src/model/validation_categories_list.dart
 lib/src/model/validation_category.dart
 lib/src/model/validation_category_fields.dart

@@ -550,6 +550,7 @@ export 'package:realtimeregister/src/model/validate_contact_command.dart';
 export 'package:realtimeregister/src/model/validate_contact_notification.dart';
 export 'package:realtimeregister/src/model/validate_contact_notification_payload.dart';
 export 'package:realtimeregister/src/model/validate_contact_process.dart';
+export 'package:realtimeregister/src/model/validate_contact_verification_command.dart';
 export 'package:realtimeregister/src/model/validation_categories_list.dart';
 export 'package:realtimeregister/src/model/validation_category.dart';
 export 'package:realtimeregister/src/model/validation_category_fields.dart';

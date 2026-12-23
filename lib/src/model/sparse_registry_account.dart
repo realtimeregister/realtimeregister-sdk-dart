@@ -32,6 +32,10 @@ abstract class SparseRegistryAccount implements Built<SparseRegistryAccount, Spa
   @BuiltValueField(wireName: r'sendErrpNotifications')
   bool? get sendErrpNotifications;
 
+  /// Whether or not the reseller is shown in RDAP responses
+  @BuiltValueField(wireName: r'showRdapReseller')
+  bool? get showRdapReseller;
+
   /// The TLDs activated on this account
   @BuiltValueField(wireName: r'tlds')
   BuiltList<String>? get tlds;
@@ -137,6 +141,14 @@ class _$SparseRegistryAccountSerializer implements PrimitiveSerializer<SparseReg
       yield r'sendErrpNotifications';
       yield serializers.serialize(
         object.sendErrpNotifications,
+        specifiedType: const FullType(bool),
+      );
+    }
+    
+    if (object.showRdapReseller != null) {
+      yield r'showRdapReseller';
+      yield serializers.serialize(
+        object.showRdapReseller,
         specifiedType: const FullType(bool),
       );
     }
@@ -288,6 +300,15 @@ class _$SparseRegistryAccountSerializer implements PrimitiveSerializer<SparseReg
           ) as bool?;
           if (valueDes == null) continue;
           result.sendErrpNotifications = valueDes;
+          break;
+        
+        case r'showRdapReseller':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.showRdapReseller = valueDes;
           break;
         
         case r'tlds':

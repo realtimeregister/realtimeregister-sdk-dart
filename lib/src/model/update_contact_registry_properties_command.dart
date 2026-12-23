@@ -14,9 +14,9 @@ part 'update_contact_registry_properties_command.g.dart';
 /// Command to update registry-specific properties of a contact.
 @BuiltValue()
 abstract class UpdateContactRegistryPropertiesCommand implements Built<UpdateContactRegistryPropertiesCommand, UpdateContactRegistryPropertiesCommandBuilder> {
-  /// Contact registry properties, map of property name and property value
+  /// Contact registry properties, map of property name and property value. Existing properties that are not in the map are removed, all of them when it is empty or omitted
   @BuiltValueField(wireName: r'properties')
-  BuiltMap<String, String> get properties;
+  BuiltMap<String, String>? get properties;
 
   UpdateContactRegistryPropertiesCommand._();
 
@@ -51,11 +51,13 @@ class _$UpdateContactRegistryPropertiesCommandSerializer implements PrimitiveSer
     FullType specifiedType = FullType.unspecified,
   }) sync* {
     
-    yield r'properties';
-    yield serializers.serialize(
-      object.properties,
-      specifiedType: const FullType(BuiltMap, [FullType(String), FullType(String)]),
-    );
+    if (object.properties != null) {
+      yield r'properties';
+      yield serializers.serialize(
+        object.properties,
+        specifiedType: const FullType(BuiltMap, [FullType(String), FullType(String)]),
+      );
+    }
     
     
   }
@@ -85,8 +87,9 @@ class _$UpdateContactRegistryPropertiesCommandSerializer implements PrimitiveSer
         case r'properties':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltMap, [FullType(String), FullType(String)]),
-          ) as BuiltMap<String, String>;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType(String)]),
+          ) as BuiltMap<String, String>?;
+          if (valueDes == null) continue;
           result.properties.replace(valueDes);
           break;
         
@@ -107,7 +110,7 @@ class _$UpdateContactRegistryPropertiesCommandSerializer implements PrimitiveSer
   }) {
     final result = UpdateContactRegistryPropertiesCommandBuilder();
     final serializedList = (serialized as Iterable<Object?>).toList();
-        requireProperties(serializedList, r'UpdateContactRegistryPropertiesCommand', const [r'properties', ], const []);
+        requireProperties(serializedList, r'UpdateContactRegistryPropertiesCommand', const [], const []);
     final unhandled = <Object?>[];
     _deserializeProperties(
       serializers,

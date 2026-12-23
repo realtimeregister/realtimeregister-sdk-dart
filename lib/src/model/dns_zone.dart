@@ -66,29 +66,29 @@ abstract class DnsZone implements Built<DnsZone, DnsZoneBuilder> {
   @BuiltValueField(wireName: r'managed')
   bool get managed;
 
-  /// The email address of the hostmaster
+  /// The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
   @BuiltValueField(wireName: r'hostMaster')
-  String get hostMaster;
+  String? get hostMaster;
 
-  /// The time when the slave will try to refresh the zone from the master, in seconds
+  /// The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
   @BuiltValueField(wireName: r'refresh')
-  int get refresh;
+  int? get refresh;
 
-  /// The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
+  /// The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
   @BuiltValueField(wireName: r'retry')
-  int get retry;
+  int? get retry;
 
-  /// Indicates when the zone data is no longer authoritative, in seconds
+  /// Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
   @BuiltValueField(wireName: r'expire')
-  int get expire;
+  int? get expire;
 
-  /// The duration that the record may be cached, in seconds
+  /// The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
   @BuiltValueField(wireName: r'ttl')
-  int get ttl;
+  int? get ttl;
 
-  /// The default DNS records of the zone
+  /// The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
   @BuiltValueField(wireName: r'defaultRecords')
-  BuiltList<DnsRecord> get defaultRecords;
+  BuiltList<DnsRecord>? get defaultRecords;
 
   /// The DNS records of the zone
   @BuiltValueField(wireName: r'records')
@@ -217,41 +217,53 @@ class _$DnsZoneSerializer implements PrimitiveSerializer<DnsZone> {
       specifiedType: const FullType(bool),
     );
     
-    yield r'hostMaster';
-    yield serializers.serialize(
-      object.hostMaster,
-      specifiedType: const FullType(String),
-    );
+    if (object.hostMaster != null) {
+      yield r'hostMaster';
+      yield serializers.serialize(
+        object.hostMaster,
+        specifiedType: const FullType(String),
+      );
+    }
     
-    yield r'refresh';
-    yield serializers.serialize(
-      object.refresh,
-      specifiedType: const FullType(int),
-    );
+    if (object.refresh != null) {
+      yield r'refresh';
+      yield serializers.serialize(
+        object.refresh,
+        specifiedType: const FullType(int),
+      );
+    }
     
-    yield r'retry';
-    yield serializers.serialize(
-      object.retry,
-      specifiedType: const FullType(int),
-    );
+    if (object.retry != null) {
+      yield r'retry';
+      yield serializers.serialize(
+        object.retry,
+        specifiedType: const FullType(int),
+      );
+    }
     
-    yield r'expire';
-    yield serializers.serialize(
-      object.expire,
-      specifiedType: const FullType(int),
-    );
+    if (object.expire != null) {
+      yield r'expire';
+      yield serializers.serialize(
+        object.expire,
+        specifiedType: const FullType(int),
+      );
+    }
     
-    yield r'ttl';
-    yield serializers.serialize(
-      object.ttl,
-      specifiedType: const FullType(int),
-    );
+    if (object.ttl != null) {
+      yield r'ttl';
+      yield serializers.serialize(
+        object.ttl,
+        specifiedType: const FullType(int),
+      );
+    }
     
-    yield r'defaultRecords';
-    yield serializers.serialize(
-      object.defaultRecords,
-      specifiedType: const FullType(BuiltList, [FullType(DnsRecord)]),
-    );
+    if (object.defaultRecords != null) {
+      yield r'defaultRecords';
+      yield serializers.serialize(
+        object.defaultRecords,
+        specifiedType: const FullType(BuiltList, [FullType(DnsRecord)]),
+      );
+    }
     
     if (object.records != null) {
       yield r'records';
@@ -399,48 +411,54 @@ class _$DnsZoneSerializer implements PrimitiveSerializer<DnsZone> {
         case r'hostMaster':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.hostMaster = valueDes;
           break;
         
         case r'refresh':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.refresh = valueDes;
           break;
         
         case r'retry':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.retry = valueDes;
           break;
         
         case r'expire':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.expire = valueDes;
           break;
         
         case r'ttl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.ttl = valueDes;
           break;
         
         case r'defaultRecords':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(DnsRecord)]),
-          ) as BuiltList<DnsRecord>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(DnsRecord)]),
+          ) as BuiltList<DnsRecord>?;
+          if (valueDes == null) continue;
           result.defaultRecords.replace(valueDes);
           break;
         
@@ -470,7 +488,7 @@ class _$DnsZoneSerializer implements PrimitiveSerializer<DnsZone> {
   }) {
     final result = DnsZoneBuilder();
     final serializedList = (serialized as Iterable<Object?>).toList();
-        requireProperties(serializedList, r'DnsZone', const [r'id', r'createdDate', r'customer', r'name', r'service', r'dnssec', r'managed', r'hostMaster', r'refresh', r'retry', r'expire', r'ttl', r'defaultRecords', ], const []);
+        requireProperties(serializedList, r'DnsZone', const [r'id', r'createdDate', r'customer', r'name', r'service', r'dnssec', r'managed', ], const []);
     final unhandled = <Object?>[];
     _deserializeProperties(
       serializers,
